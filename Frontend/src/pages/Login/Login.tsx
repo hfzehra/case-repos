@@ -32,7 +32,7 @@ const Login = (props: Props) => {
 
   return (
     <div className="main">
-      <input type="checkbox" id="chk" aria-hidden="true" />
+      <input type="checkbox" className="input" id="chk" aria-hidden="true" />
       <SignupForm/>
       <LoginForm />
     </div>

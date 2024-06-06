@@ -2,28 +2,24 @@ import { ErrorMessage, Field } from "formik";
 import React from "react";
 
 type Props = {
-  label?: string;
   name: string;
   type?: string;
   placeHolder?: string;
-  maxLength?: number;
   className?: string;
-  disabled?: boolean;
   login?: boolean;
 };
 
 const FormikInput = (props: Props) => {
   return (
-    <div className= "mb-4">
-      {props.label && <label className="input-label-text">{props.label}</label>}
+    <div className="mb-4">
       <Field
-        name={props.name}
         type={props.type || "text"}
-        className="form-control my-custom-input"
+        name={props.name}
         placeholder={props.placeHolder}
-        maxLength={props.maxLength}
-        disabled={props.disabled || false}
-      />
+        className="form-control my-custom-input"
+        required
+      >
+      </Field>
       <ErrorMessage name={props.name}>
         {(message) => <span className="text-danger">{message}</span>}
       </ErrorMessage>
@@ -32,3 +28,4 @@ const FormikInput = (props: Props) => {
 };
 
 export default FormikInput;
+
