@@ -46,3 +46,17 @@ h3 {
   min-height: 100vh;
   flex-direction: column;
 }
+
+.div-height{
+ padding-top: 300px;
+}
+
+.table-cell {
+  vertical-align: middle; /* Hücre içeriğini dikey olarak ortalar */
+  text-align: center; /* Hücre içeriğini yatay olarak ortalar */
+}
+
+.table-cell img {
+  display: block;
+  margin: 0 auto; /* Resimleri yatay olarak ortalar */
+}

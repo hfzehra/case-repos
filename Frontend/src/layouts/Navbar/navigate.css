@@ -1,7 +1,7 @@
 
 .custom-navbar{
- /*  position: fixed;
-  width: 100%; */
+  position: fixed;
+  width: 100%;
   pointer-events: auto;
   z-index: 1000;
 }
