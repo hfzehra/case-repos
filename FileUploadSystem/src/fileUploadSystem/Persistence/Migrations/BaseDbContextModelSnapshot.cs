@@ -26,31 +26,33 @@ namespace Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("Id");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreatedDate");
 
                     b.Property<DateTime?>("DeletedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("FileShares")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("datetime2")
+                        .HasColumnName("DeletedDate");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Name");
 
                     b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime2")
+                        .HasColumnName("UpdatedDate");
 
                     b.Property<int>("UserId")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("UserId");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Accounts");
+                    b.ToTable("Accounts", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.EmailAuthenticator", b =>
@@ -110,10 +112,6 @@ namespace Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("FileName");
-
-                    b.Property<string>("FileShares")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FileURL")
                         .IsRequired()
@@ -365,6 +363,78 @@ namespace Persistence.Migrations
                             Id = 29,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Name = "FileDetails.Delete"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Accounts.Admin"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Accounts.Read"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Accounts.Write"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Accounts.Create"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Accounts.Update"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Accounts.Delete"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "FileDetails.Admin"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "FileDetails.Read"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "FileDetails.Write"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "FileDetails.Create"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "FileDetails.Update"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "FileDetails.Delete"
                         });
                 });
 
@@ -512,12 +582,12 @@ namespace Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("1bae69ff-e8a6-4c69-b8bb-3ce644616d3d"),
+                            Id = new Guid("e13c5301-c54f-4153-9a8f-85e8d90bad7c"),
                             AuthenticatorType = 0,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "narch@kodlama.io",
-                            PasswordHash = new byte[] { 144, 84, 246, 209, 124, 167, 37, 154, 71, 127, 120, 89, 110, 120, 192, 25, 12, 14, 223, 51, 84, 181, 179, 63, 140, 142, 123, 126, 197, 195, 19, 194, 194, 49, 215, 95, 57, 87, 163, 116, 106, 4, 137, 58, 160, 175, 191, 121, 96, 145, 79, 227, 140, 208, 98, 151, 187, 39, 238, 71, 26, 47, 166, 152 },
-                            PasswordSalt = new byte[] { 85, 208, 40, 33, 131, 231, 32, 231, 43, 154, 238, 230, 101, 144, 74, 174, 230, 163, 49, 14, 3, 60, 76, 135, 99, 219, 51, 154, 101, 36, 238, 210, 30, 110, 96, 51, 46, 146, 232, 40, 201, 161, 214, 185, 10, 250, 21, 211, 52, 250, 158, 90, 147, 197, 168, 97, 126, 241, 76, 170, 182, 181, 87, 84, 81, 83, 133, 95, 37, 64, 24, 147, 187, 83, 203, 215, 209, 145, 159, 208, 22, 69, 55, 213, 133, 18, 188, 215, 102, 236, 213, 2, 19, 28, 187, 78, 85, 17, 74, 44, 218, 37, 180, 157, 234, 165, 198, 209, 233, 199, 56, 240, 195, 185, 7, 81, 112, 110, 62, 69, 136, 91, 133, 158, 125, 74, 223, 162 }
+                            PasswordHash = new byte[] { 157, 229, 119, 163, 81, 36, 245, 212, 142, 17, 191, 216, 99, 155, 212, 136, 185, 187, 18, 86, 83, 52, 230, 215, 139, 74, 23, 0, 222, 67, 244, 248, 173, 115, 108, 36, 85, 5, 139, 73, 137, 45, 149, 163, 215, 60, 101, 243, 72, 52, 132, 57, 30, 166, 89, 103, 126, 2, 83, 65, 180, 2, 141, 35 },
+                            PasswordSalt = new byte[] { 200, 162, 140, 122, 52, 11, 150, 201, 1, 138, 216, 134, 140, 103, 75, 40, 91, 249, 91, 245, 17, 219, 101, 99, 27, 76, 0, 232, 73, 57, 35, 26, 199, 98, 23, 183, 97, 238, 93, 218, 89, 32, 44, 124, 85, 11, 160, 181, 162, 214, 236, 149, 105, 163, 59, 226, 171, 228, 77, 22, 23, 170, 35, 67, 126, 52, 93, 15, 81, 159, 9, 51, 254, 170, 121, 43, 16, 83, 240, 85, 79, 214, 103, 205, 100, 67, 143, 117, 189, 2, 32, 179, 19, 157, 205, 219, 28, 45, 111, 201, 245, 132, 233, 86, 44, 142, 200, 66, 96, 190, 169, 167, 141, 135, 150, 111, 54, 105, 29, 192, 107, 21, 97, 118, 218, 15, 94, 189 }
                         });
                 });
 
@@ -559,10 +629,10 @@ namespace Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("8035b897-b07f-4ad1-83ef-f524af833600"),
+                            Id = new Guid("a969d97c-dae2-44c6-8e9a-b87e32067e80"),
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             OperationClaimId = 1,
-                            UserId = new Guid("1bae69ff-e8a6-4c69-b8bb-3ce644616d3d")
+                            UserId = new Guid("e13c5301-c54f-4153-9a8f-85e8d90bad7c")
                         });
                 });
 
@@ -580,13 +650,13 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.Entities.FileDetailShare", b =>
                 {
                     b.HasOne("Domain.Entities.Account", "Account")
-                        .WithMany()
+                        .WithMany("FileDetailShares")
                         .HasForeignKey("AccountId1")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Domain.Entities.FileDetail", "FileDetail")
-                        .WithMany()
+                        .WithMany("FileDetailShares")
                         .HasForeignKey("FileDetailId1")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -635,6 +705,16 @@ namespace Persistence.Migrations
                     b.Navigation("OperationClaim");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Account", b =>
+                {
+                    b.Navigation("FileDetailShares");
+                });
+
+            modelBuilder.Entity("Domain.Entities.FileDetail", b =>
+                {
+                    b.Navigation("FileDetailShares");
                 });
 
             modelBuilder.Entity("Domain.Entities.User", b =>

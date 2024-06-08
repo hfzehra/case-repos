@@ -11,5 +11,5 @@ public class FileDetail : Entity<Guid>
     public string FileName { get; set; }
     public string FileURL { get; set; }
 
-    public virtual ICollection<FileShare> FileShares { get; set; }
+    public virtual ICollection<FileDetailShare> FileDetailShares { get; set; }
 }

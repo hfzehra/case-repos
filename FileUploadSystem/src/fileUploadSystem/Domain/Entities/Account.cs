@@ -10,5 +10,5 @@ public class Account : Entity<Guid>
 {
     public int UserId { get; set; }
     public string Name { get; set; }
-    public virtual ICollection<FileShare> FileShares { get; set; }
+    public virtual ICollection<FileDetailShare> FileDetailShares { get; set; }
 }

@@ -7,6 +7,7 @@ using AutoMapper;
 using NArchitecture.Core.Application.Responses;
 using Domain.Entities;
 using NArchitecture.Core.Persistence.Paging;
+using Application.Features.Accounts.Queries.GetAllFileByUserId;
 
 namespace Application.Features.Accounts.Profiles;
 
@@ -23,5 +24,14 @@ public class MappingProfiles : Profile
         CreateMap<Account, GetByIdAccountResponse>().ReverseMap();
         CreateMap<Account, GetListAccountListItemDto>().ReverseMap();
         CreateMap<IPaginate<Account>, GetListResponse<GetListAccountListItemDto>>().ReverseMap();
+        CreateMap<Account, GetAllFileByUserIdResponse>()
+           .ForMember(x => x.AccountId, opt => opt.MapFrom(x => x.Id))
+           .ForMember(x => x.FileDtos, opt => opt.MapFrom(la => la.FileDetailShares.Select(x => new FileDto
+           {
+               Id = x.Id,
+               FileName = x.FileDetail.FileName,
+               FileUrl = x.FileDetail.FileURL,
+           }).ToList()))
+           .ReverseMap();
     }
 }

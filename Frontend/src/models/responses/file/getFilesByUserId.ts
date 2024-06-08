@@ -1,10 +1,10 @@
-export interface getCertificateByUserId {
+export interface getFileByUserId {
     Id: number;
     Name: string;
     FileUrl: string;
 }
 
-export interface getCertificateByUserIdList {
+export interface getFileByUserIdList {
     userProfileId: number;
-    certificateDtoItems: getCertificateByUserId[];
+    fileDtoItems: getFileByUserId[];
 }
