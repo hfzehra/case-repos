@@ -93,7 +93,7 @@ h3 {
 .header-text {
   display: flex;
   justify-content: space-between;
-  color: #93f;
+  color: rgb(255, 255, 255);
   font-size: 28px;
   font-weight: 500;
 }

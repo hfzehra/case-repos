@@ -1,10 +1,10 @@
 export interface getFileByUserId {
-    Id: number;
-    Name: string;
-    FileUrl: string;
+    id: number;
+    fileName: string;
+    fileUrl: string;
 }
 
 export interface getFileByUserIdList {
-    userProfileId: number;
+    accountId: number;
     fileDtoItems: getFileByUserId[];
 }

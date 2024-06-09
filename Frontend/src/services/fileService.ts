@@ -1,3 +1,4 @@
+import axios from "axios";
 import { BASE_API_URL } from "../core/environment/environment";
 import { BaseService } from "../core/services/baseService";
 import { AddFileRequest } from "../models/requests/file/addFileRequest";
@@ -15,11 +16,16 @@ class FileService extends BaseService<
   AddFileResponse,
   UpdateFileResponse
 >{
+  public fileDetailShare : string
   constructor(){
     super();
     this.apiUrl = BASE_API_URL + "Files";
+    this.fileDetailShare = BASE_API_URL + "FileDetailShares"
   }
   
+  deleteFile(id:Number){
+    return axios.delete(this.fileDetailShare + "/" + id );
+  }
 }
 
 export default new FileService();
