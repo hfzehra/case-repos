@@ -4,12 +4,12 @@ import { AddFileRequest } from "../models/requests/file/addFileRequest";
 import { UpdateFileRequest } from "../models/requests/file/updateFileRequest";
 import { AddFileResponse } from "../models/responses/file/addFileResponse";
 import { GetFileResponse } from "../models/responses/file/getFileResponse";
-import { getCertificateByUserId } from "../models/responses/file/getFilesByUserId";
+import { getFileByUserId } from "../models/responses/file/getFilesByUserId";
 import { UpdateFileResponse } from "../models/responses/file/updateFileResponse";
 
 class FileService extends BaseService<
   GetFileResponse,
-  getCertificateByUserId,
+  getFileByUserId,
   AddFileRequest,
   UpdateFileRequest,
   AddFileResponse,
@@ -17,7 +17,7 @@ class FileService extends BaseService<
 >{
   constructor(){
     super();
-    this.apiUrl = BASE_API_URL + "Skills";
+    this.apiUrl = BASE_API_URL + "Files";
   }
   
 }

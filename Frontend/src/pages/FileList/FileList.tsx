@@ -1,35 +1,43 @@
 import { Form, Formik } from "formik";
-import React from "react";
+import React, { useState } from "react";
 import { Container, Image, Table } from "react-bootstrap";
+import fileService from "../../services/fileService";
+import accountService from "../../services/accountService";
+import { getFileByUserId } from "../../models/responses/file/getFilesByUserId";
+import ControlPopup from "../../components/Popup/ControlPopup";
 
 type Props = {};
 const tdStyle = {
-    verticalAlign: "middle",
-    textAlign: "center"
-  };
+  verticalAlign: "middle",
+  textAlign: "center",
+};
 const FileList = (props: Props) => {
-  
+  const [fileAccount, setFileAccount] = useState<getFileByUserId[]>([]);
+  const [deleteFiles, setDeleteFiles] = useState(Number);
   const initialValues = {};
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     if (!userDetails.certificatesDtoItems) {
-  //       try {
-  //         const certificatesResult =
-  //           await userProfileService.getCertificatesByUserId(Number(userId));
-  //         console.log(certificatesResult.data.certificateDtoItems);
-  //         addCertificatesToUserDetails(
-  //           certificatesResult.data.certificateDtoItems
-  //         );
-  //       } catch (error) {
-  //         console.log("Error fetching user data:", error);
-  //       }
-  //     }
-  //   };
+  const fetchSkillbyUserId = async () => {
+    try {
+      const result = await accountService.getFilesByUserId(1);
+      setFileAccount(result.data.fileDtoItems);
+    } catch (error) {
+      console.error("API isteği sırasında bir hata oluştu:", error);
+    }
+  };
 
-  //   fetchData();
-  // }, [userDetails]);
-  
+  const handleDeletedFile = async (fileId: number) => {
+    try {
+      const result = await fileService.delete(fileId);
+      fetchSkillbyUserId();
+      setShow(false);
+    } catch (error) {
+      console.error("Delete işlemi sırasında bir hata oluştu:", error);
+    }
+  };
+
   return (
     <>
       <div className="container pt-5">
@@ -39,32 +47,20 @@ const FileList = (props: Props) => {
             console.log(values);
           }}
         >
-          <Form>
-            <Container>
-              <label className="header-text">Dosya Listesi</label>
-              <div className="row certificate">
-                <div className="col-12 tobeto-light-bg ">
-                  <div className="upload-area">
-                    <div className="cursor-pointer">
-                      <label htmlFor="fileInput">
-                        <Image />
-                      </label>
-                    </div>
-                    <div></div>
-                  </div>
-                </div>
-              </div>
-              <div className="table-responsive-sm">
-                <table className="mt-8 corpTable table">
-                  <thead>
-                    <tr>
-                      <th>Dosya Adı</th>
-                      <th className="text-center">Dosya Tipi</th>
-                      <th style={{ textAlign: "center" }}>İşlemler</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
+          <Container>
+            <label className="header-text">Dosya Listesi</label>
+            <div className="table-responsive-sm">
+              <table className="mt-8 corpTable table">
+                <thead>
+                  <tr>
+                    <th>Dosya Adı</th>
+                    <th className="text-center">Dosya Tipi</th>
+                    <th style={{ textAlign: "center" }}>İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <Form>
                       {/* <td>{certificate.certificateName}</td> */}
                       <td className="table-cell">Dosya Adı</td>
                       <td className="table-cell">
@@ -82,39 +78,51 @@ const FileList = (props: Props) => {
                           }}
                         />
                       </td>
-                      <td className="table-cell" style={{ textAlign: "center" }}>
-                        <button
-                          type="button"
-                          className="btn fileIcon"
-                          onClick={() => {
-                            // toastr.info("Dosya indiriliyor");
-                            // window.open(certificate.certificateFileUrl, "_blank");
-                          }}
-                        >
-                          <img
-                            src="/images/fileIcon.svg"
-                            alt="File Icon"
-                            style={{ width: 60 }}
-                          />
-                        </button>
-                        <button
-                          type="button"
-                          className="btn trashIcon"
-                          onClick={() => {}}
-                        >
-                          <img
-                            src="/images/trashIcon.svg"
-                            alt="Trash Icon"
-                            style={{ width: 60 }}
-                          />
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </Container>
-          </Form>
+                    </Form>
+                    {fileAccount.map((file:any) => (
+                    <td className="table-cell" style={{ textAlign: "center" }}>
+                      <button
+                        type="button"
+                        className="btn fileIcon"
+                        onClick={() => {
+                          setDeleteFiles(file.id);
+                          handleShow();
+                        }}
+                      >
+                        <img
+                          src="/images/fileIcon.svg"
+                          alt="File Icon"
+                          style={{ width: 60 }}
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        className="btn trashIcon"
+                        onClick={() => {}}
+                      >
+                        <img
+                          src="/images/trashIcon.svg"
+                          alt="Trash Icon"
+                          style={{ width: 60 }}
+                        />
+                      </button>
+                      <ControlPopup
+                        title="Dosyayı silmek istediğinizden emin misiniz?"
+                        description="Daha sonra tekrardan listeden istediğiniz yetkinliği ekleyebilirsiniz."
+                        buttonYes={true}
+                        buttonNo={true}
+                        message="Dosya silindi"
+                        show={show}
+                        hide={handleClose}
+                        delete={() => handleDeletedFile(deleteFiles)}
+                      />
+                    </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Container>
         </Formik>
       </div>
     </>

@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { Button, Container } from "react-bootstrap";
-import FormikInput from "../../components/Formik/FormikInput";
 import { Form, Formik } from "formik";
 import FileInput from "../../components/Formik/FileInput";
+import "../../components/Uppy/FileUp";
+import FileUp from "../../components/Uppy/FileUp";
 
 type Props = {};
 
@@ -63,16 +64,21 @@ const FileAdd: React.FC = () => {
               className="file-add"
               placeHolder="Dosya adı"
             />
-            <FileInput type="file" name="file" onChange={handleFileChange} />
+            <div className="row certificate">
+              <div className="col-12 tobeto-light-bg ">
+                <div className="upload-area">
+                  <div className="cursor-pointer">
+                    <label htmlFor="fileInput">
+                      <FileUp/>
+                    </label>
+                  </div>
+                  <div></div>
+                </div>
+              </div>
+            </div>
             <Button  onClick={handleUpload}>
               Dosya Ekle
             </Button>
-            {/* <h3>Uploaded Files:</h3>
-            <ul>
-              {fileList.map((file, index) => (
-                <li key={index}>{file}</li>
-              ))}
-            </ul> */}
           </div>
         </Form>
       </Formik>

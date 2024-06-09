@@ -2,7 +2,10 @@ import { Form, Formik } from "formik";
 import React from "react";
 import FormikInput from "../../components/Formik/FormikInput";
 import { Button } from "react-bootstrap";
-import "./Login.css";
+import "../Login/Login.css";
+import { parseJwt } from "../../utilities/parseJwt";
+import { useNavigate } from "react-router-dom";
+import userService from "../../services/userService";
 
 type Props = {};
 
@@ -12,21 +15,29 @@ const SignupForm = (prop: Props) => {
     password: "",
   };
 
-  const handleLogin = async (values: any) => {
-    // handleSetLoading((prev: any) => prev + 1);
+  const navigate = useNavigate();
+
+  const handleRegister = async (values: any) => {
     // try {
-    //   const result = await userService.loginUser(values);
-    //   handleSetUserId(result.headers.userId);
-    //   handleSetAuth(true);
-    //   handleSetLoading((prev: any) => prev - 1);
-    //   firstLoginCheck(
-    //     result.headers.userId,
-    //     navigate,
-    //     "/profilim/profilimi-duzenle",
-    //     "/"
-    //   );
+    //   const result = await userService.addUser(values);
+
+    //   const decodedToken = parseJwt(result.data.token);
+    //   const userId =
+    //     decodedToken[
+    //       "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"
+    //     ];
+    //   localStorage.setItem("token", result.data.token);
+    //   let firstLoginData = {
+    //     user: userId,
+    //     isFirstLogin: true,
+    //   };
+    //   localStorage.setItem("firstLogin", JSON.stringify(firstLoginData));
+      
+    //   //toastr.success(RegisterSuccessToastrMsg);
+    //   navigate("/giris");
+    
     // } catch (error) {
-    //   console.error("Kullanıcı girişi sırasında hata oluştu:", error);
+    //   console.error("Kullanıcı kaydı sırasında bir hata oluştu:", error);
     // }
   };
 
@@ -35,7 +46,7 @@ const SignupForm = (prop: Props) => {
       <Formik
         initialValues={initialValues}
         onSubmit={(values: any) => {
-          handleLogin(values);
+          handleRegister(values);
         }}
       >
         <Form>

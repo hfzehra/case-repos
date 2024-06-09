@@ -1,5 +1,5 @@
 import "./Login.css";
-import SignupForm from './SingUp';
+import SignupForm from '../Register/SingUp';
 import LoginForm from './LoginForm';
 
 
