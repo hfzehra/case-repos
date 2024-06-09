@@ -6,8 +6,9 @@ using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NArchitecture.Core.Security.Constants;
-using Application.Features.FileDetails.Constants;
+using Application.Features.FileDetailShares.Constants;
 using Application.Features.Accounts.Constants;
+using Application.Features.FileDetails.Constants;
 
 namespace Persistence.EntityConfigurations;
 
@@ -99,51 +100,49 @@ public class OperationClaimConfiguration : IEntityTypeConfiguration<OperationCla
         );
         #endregion
 
-        
-        #region FileDetails
-        featureOperationClaims.AddRange(
-            [
-                new() { Id = ++lastId, Name = FileDetailsOperationClaims.Admin },
-                new() { Id = ++lastId, Name = FileDetailsOperationClaims.Read },
-                new() { Id = ++lastId, Name = FileDetailsOperationClaims.Write },
-                new() { Id = ++lastId, Name = FileDetailsOperationClaims.Create },
-                new() { Id = ++lastId, Name = FileDetailsOperationClaims.Update },
-                new() { Id = ++lastId, Name = FileDetailsOperationClaims.Delete },
-            ]
-        );
-        #endregion
-        
-        
        
-        
-       
-       #region Accounts
-       featureOperationClaims.AddRange(
-           [
-               new() { Id = ++lastId, Name = AccountsOperationClaims.Admin },
-               new() { Id = ++lastId, Name = AccountsOperationClaims.Read },
-               new() { Id = ++lastId, Name = AccountsOperationClaims.Write },
-               new() { Id = ++lastId, Name = AccountsOperationClaims.Create },
-               new() { Id = ++lastId, Name = AccountsOperationClaims.Update },
-               new() { Id = ++lastId, Name = AccountsOperationClaims.Delete },
-           ]
-       );
-       #endregion
-       
-       
-       #region FileDetails
-       featureOperationClaims.AddRange(
-           [
-               new() { Id = ++lastId, Name = FileDetailsOperationClaims.Admin },
-               new() { Id = ++lastId, Name = FileDetailsOperationClaims.Read },
-               new() { Id = ++lastId, Name = FileDetailsOperationClaims.Write },
-               new() { Id = ++lastId, Name = FileDetailsOperationClaims.Create },
-               new() { Id = ++lastId, Name = FileDetailsOperationClaims.Update },
-               new() { Id = ++lastId, Name = FileDetailsOperationClaims.Delete },
-           ]
-       );
-       #endregion
-       
+      
+      #region FileDetailShares
+      featureOperationClaims.AddRange(
+          [
+              new() { Id = ++lastId, Name = FileDetailSharesOperationClaims.Admin },
+              new() { Id = ++lastId, Name = FileDetailSharesOperationClaims.Read },
+              new() { Id = ++lastId, Name = FileDetailSharesOperationClaims.Write },
+              new() { Id = ++lastId, Name = FileDetailSharesOperationClaims.Create },
+              new() { Id = ++lastId, Name = FileDetailSharesOperationClaims.Update },
+              new() { Id = ++lastId, Name = FileDetailSharesOperationClaims.Delete },
+          ]
+      );
+      #endregion
+      
+      
+      #region Accounts
+      featureOperationClaims.AddRange(
+          [
+              new() { Id = ++lastId, Name = AccountsOperationClaims.Admin },
+              new() { Id = ++lastId, Name = AccountsOperationClaims.Read },
+              new() { Id = ++lastId, Name = AccountsOperationClaims.Write },
+              new() { Id = ++lastId, Name = AccountsOperationClaims.Create },
+              new() { Id = ++lastId, Name = AccountsOperationClaims.Update },
+              new() { Id = ++lastId, Name = AccountsOperationClaims.Delete },
+          ]
+      );
+      #endregion
+      
+      
+      #region FileDetails
+      featureOperationClaims.AddRange(
+          [
+              new() { Id = ++lastId, Name = FileDetailsOperationClaims.Admin },
+              new() { Id = ++lastId, Name = FileDetailsOperationClaims.Read },
+              new() { Id = ++lastId, Name = FileDetailsOperationClaims.Write },
+              new() { Id = ++lastId, Name = FileDetailsOperationClaims.Create },
+              new() { Id = ++lastId, Name = FileDetailsOperationClaims.Update },
+              new() { Id = ++lastId, Name = FileDetailsOperationClaims.Delete },
+          ]
+      );
+      #endregion
+      
         return featureOperationClaims;
     }
 #pragma warning restore S1854 // Unused assignments should be removed

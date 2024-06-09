@@ -24,14 +24,15 @@ public class MappingProfiles : Profile
         CreateMap<Account, GetByIdAccountResponse>().ReverseMap();
         CreateMap<Account, GetListAccountListItemDto>().ReverseMap();
         CreateMap<IPaginate<Account>, GetListResponse<GetListAccountListItemDto>>().ReverseMap();
+
         CreateMap<Account, GetAllFileByUserIdResponse>()
-           .ForMember(x => x.AccountId, opt => opt.MapFrom(x => x.Id))
-           .ForMember(x => x.FileDtos, opt => opt.MapFrom(la => la.FileDetailShares.Select(x => new FileDto
-           {
-               Id = x.Id,
-               FileName = x.FileDetail.FileName,
-               FileUrl = x.FileDetail.FileURL,
-           }).ToList()))
-           .ReverseMap();
+            .ForMember(x => x.AccountId, opt => opt.MapFrom(x => x.Id))
+            .ForMember(x => x.FileDtos, opt => opt.MapFrom(la => la.FileDetailShares.Select(x => new FileDto
+            {
+                Id = x.Id,
+                FileName = x.FileDetail.FileName,
+                FileUrl = x.FileDetail.FileURL,
+            }).ToList()))
+            .ReverseMap();
     }
 }

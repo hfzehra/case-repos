@@ -8,7 +8,7 @@ namespace Application.Features.FileDetails.Commands.Update;
 
 public class UpdateFileDetailCommand : IRequest<UpdatedFileDetailResponse>
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
     public string FileName { get; set; }
     public string FileURL { get; set; }
 

@@ -12,7 +12,7 @@ using Persistence.Contexts;
 namespace Persistence.Migrations
 {
     [DbContext(typeof(BaseDbContext))]
-    [Migration("20240608124921_init")]
+    [Migration("20240609090226_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -27,35 +27,31 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Entities.Account", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("Id");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("CreatedDate");
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("DeletedDate")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("DeletedDate");
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("Name");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("UpdatedDate");
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("UserId")
-                        .HasColumnType("int")
-                        .HasColumnName("UserId");
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Accounts", (string)null);
+                    b.ToTable("Accounts");
                 });
 
             modelBuilder.Entity("Domain.Entities.EmailAuthenticator", b =>
@@ -98,10 +94,46 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Entities.FileDetail", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileURL")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FileDetails");
+                });
+
+            modelBuilder.Entity("Domain.Entities.FileDetailShare", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
                         .HasColumnName("Id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int")
+                        .HasColumnName("AccountId");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2")
@@ -111,15 +143,9 @@ namespace Persistence.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("DeletedDate");
 
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("FileName");
-
-                    b.Property<string>("FileURL")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("FileURL");
+                    b.Property<int>("FileDetailId")
+                        .HasColumnType("int")
+                        .HasColumnName("FileDetailId");
 
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2")
@@ -127,39 +153,11 @@ namespace Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("FileDetails", (string)null);
-                });
+                    b.HasIndex("AccountId");
 
-            modelBuilder.Entity("Domain.Entities.FileDetailShare", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                    b.HasIndex("FileDetailId");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid>("AccountId1")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("DeletedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("FileDetailId1")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AccountId1");
-
-                    b.HasIndex("FileDetailId1");
-
-                    b.ToTable("FileDetailShares");
+                    b.ToTable("FileDetailShares", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.OperationClaim", b =>
@@ -335,109 +333,37 @@ namespace Persistence.Migrations
                         {
                             Id = 24,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Admin"
+                            Name = "FileDetailShares.Admin"
                         },
                         new
                         {
                             Id = 25,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Read"
+                            Name = "FileDetailShares.Read"
                         },
                         new
                         {
                             Id = 26,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Write"
+                            Name = "FileDetailShares.Write"
                         },
                         new
                         {
                             Id = 27,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Create"
+                            Name = "FileDetailShares.Create"
                         },
                         new
                         {
                             Id = 28,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Update"
+                            Name = "FileDetailShares.Update"
                         },
                         new
                         {
                             Id = 29,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Delete"
-                        },
-                        new
-                        {
-                            Id = 30,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Accounts.Admin"
-                        },
-                        new
-                        {
-                            Id = 31,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Accounts.Read"
-                        },
-                        new
-                        {
-                            Id = 32,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Accounts.Write"
-                        },
-                        new
-                        {
-                            Id = 33,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Accounts.Create"
-                        },
-                        new
-                        {
-                            Id = 34,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Accounts.Update"
-                        },
-                        new
-                        {
-                            Id = 35,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Accounts.Delete"
-                        },
-                        new
-                        {
-                            Id = 36,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Admin"
-                        },
-                        new
-                        {
-                            Id = 37,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Read"
-                        },
-                        new
-                        {
-                            Id = 38,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Write"
-                        },
-                        new
-                        {
-                            Id = 39,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Create"
-                        },
-                        new
-                        {
-                            Id = 40,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Update"
-                        },
-                        new
-                        {
-                            Id = 41,
-                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "FileDetails.Delete"
+                            Name = "FileDetailShares.Delete"
                         });
                 });
 
@@ -585,12 +511,12 @@ namespace Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("e13c5301-c54f-4153-9a8f-85e8d90bad7c"),
+                            Id = new Guid("6ec752cd-fb82-4ef8-afc2-12b5d94018e1"),
                             AuthenticatorType = 0,
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "narch@kodlama.io",
-                            PasswordHash = new byte[] { 157, 229, 119, 163, 81, 36, 245, 212, 142, 17, 191, 216, 99, 155, 212, 136, 185, 187, 18, 86, 83, 52, 230, 215, 139, 74, 23, 0, 222, 67, 244, 248, 173, 115, 108, 36, 85, 5, 139, 73, 137, 45, 149, 163, 215, 60, 101, 243, 72, 52, 132, 57, 30, 166, 89, 103, 126, 2, 83, 65, 180, 2, 141, 35 },
-                            PasswordSalt = new byte[] { 200, 162, 140, 122, 52, 11, 150, 201, 1, 138, 216, 134, 140, 103, 75, 40, 91, 249, 91, 245, 17, 219, 101, 99, 27, 76, 0, 232, 73, 57, 35, 26, 199, 98, 23, 183, 97, 238, 93, 218, 89, 32, 44, 124, 85, 11, 160, 181, 162, 214, 236, 149, 105, 163, 59, 226, 171, 228, 77, 22, 23, 170, 35, 67, 126, 52, 93, 15, 81, 159, 9, 51, 254, 170, 121, 43, 16, 83, 240, 85, 79, 214, 103, 205, 100, 67, 143, 117, 189, 2, 32, 179, 19, 157, 205, 219, 28, 45, 111, 201, 245, 132, 233, 86, 44, 142, 200, 66, 96, 190, 169, 167, 141, 135, 150, 111, 54, 105, 29, 192, 107, 21, 97, 118, 218, 15, 94, 189 }
+                            PasswordHash = new byte[] { 35, 174, 78, 245, 125, 53, 254, 49, 45, 203, 142, 126, 225, 181, 49, 69, 138, 71, 170, 173, 172, 81, 255, 34, 23, 235, 81, 37, 236, 10, 3, 171, 17, 222, 230, 204, 22, 47, 224, 42, 193, 3, 212, 227, 141, 202, 89, 160, 228, 228, 169, 95, 8, 188, 200, 59, 221, 33, 192, 38, 212, 195, 151, 75 },
+                            PasswordSalt = new byte[] { 48, 188, 245, 118, 15, 46, 247, 162, 2, 102, 111, 40, 197, 156, 69, 129, 81, 34, 207, 46, 3, 4, 204, 43, 170, 186, 169, 87, 212, 254, 135, 192, 252, 177, 112, 218, 99, 197, 221, 9, 97, 26, 165, 12, 177, 149, 251, 216, 255, 226, 193, 232, 47, 79, 229, 73, 88, 212, 94, 139, 102, 76, 120, 152, 165, 34, 217, 219, 154, 107, 252, 100, 7, 211, 183, 102, 99, 96, 161, 69, 130, 52, 158, 148, 20, 169, 254, 81, 53, 253, 92, 140, 19, 27, 158, 125, 176, 213, 242, 206, 19, 183, 79, 52, 185, 16, 27, 14, 165, 144, 159, 133, 137, 100, 56, 147, 235, 148, 85, 246, 231, 171, 50, 227, 160, 176, 48, 184 }
                         });
                 });
 
@@ -632,10 +558,10 @@ namespace Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("a969d97c-dae2-44c6-8e9a-b87e32067e80"),
+                            Id = new Guid("5dd70231-4eed-4d30-9600-371694c8ce39"),
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             OperationClaimId = 1,
-                            UserId = new Guid("e13c5301-c54f-4153-9a8f-85e8d90bad7c")
+                            UserId = new Guid("6ec752cd-fb82-4ef8-afc2-12b5d94018e1")
                         });
                 });
 
@@ -654,13 +580,13 @@ namespace Persistence.Migrations
                 {
                     b.HasOne("Domain.Entities.Account", "Account")
                         .WithMany("FileDetailShares")
-                        .HasForeignKey("AccountId1")
+                        .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Domain.Entities.FileDetail", "FileDetail")
                         .WithMany("FileDetailShares")
-                        .HasForeignKey("FileDetailId1")
+                        .HasForeignKey("FileDetailId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

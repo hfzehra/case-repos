@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 namespace Application.Features.Accounts.Queries.GetAllFileByUserId;
 public class GetAllFileByUserIdQuery : IRequest<GetAllFileByUserIdResponse>
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
 
     public class GetAllFileByUserIdQueryHandler : IRequestHandler<GetAllFileByUserIdQuery, GetAllFileByUserIdResponse>
     {

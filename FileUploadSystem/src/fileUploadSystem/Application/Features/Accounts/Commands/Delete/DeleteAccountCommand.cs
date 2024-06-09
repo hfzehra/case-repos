@@ -9,7 +9,7 @@ namespace Application.Features.Accounts.Commands.Delete;
 
 public class DeleteAccountCommand : IRequest<DeletedAccountResponse>
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
 
     public class DeleteAccountCommandHandler : IRequestHandler<DeleteAccountCommand, DeletedAccountResponse>
     {

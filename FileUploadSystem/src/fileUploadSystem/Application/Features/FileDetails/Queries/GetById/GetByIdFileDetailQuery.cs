@@ -8,7 +8,7 @@ namespace Application.Features.FileDetails.Queries.GetById;
 
 public class GetByIdFileDetailQuery : IRequest<GetByIdFileDetailResponse>
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
 
     public class GetByIdFileDetailQueryHandler : IRequestHandler<GetByIdFileDetailQuery, GetByIdFileDetailResponse>
     {

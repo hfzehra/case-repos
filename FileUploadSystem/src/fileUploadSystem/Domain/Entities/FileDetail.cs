@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Domain.Entities;
-public class FileDetail : Entity<Guid>
+public class FileDetail : Entity<int>
 {
     public string FileName { get; set; }
     public string FileURL { get; set; }

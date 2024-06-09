@@ -23,7 +23,7 @@ public static class PersistenceServiceRegistration
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUserOperationClaimRepository, UserOperationClaimRepository>();
 
-        services.AddScoped<IFileDetailRepository, FileDetailRepository>();
+        services.AddScoped<IFileDetailShareRepository, FileDetailShareRepository>();
         services.AddScoped<IAccountRepository, AccountRepository>();
         services.AddScoped<IFileDetailRepository, FileDetailRepository>();
         return services;

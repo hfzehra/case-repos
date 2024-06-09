@@ -9,7 +9,7 @@ namespace Application.Features.FileDetails.Commands.Delete;
 
 public class DeleteFileDetailCommand : IRequest<DeletedFileDetailResponse>
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
 
     public class DeleteFileDetailCommandHandler : IRequestHandler<DeleteFileDetailCommand, DeletedFileDetailResponse>
     {

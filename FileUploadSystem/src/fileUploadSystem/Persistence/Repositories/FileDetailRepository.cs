@@ -5,7 +5,7 @@ using Persistence.Contexts;
 
 namespace Persistence.Repositories;
 
-public class FileDetailRepository : EfRepositoryBase<FileDetail, Guid, BaseDbContext>, IFileDetailRepository
+public class FileDetailRepository : EfRepositoryBase<FileDetail, int, BaseDbContext>, IFileDetailRepository
 {
     public FileDetailRepository(BaseDbContext context) : base(context)
     {

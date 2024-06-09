@@ -8,7 +8,7 @@ namespace Application.Features.Accounts.Commands.Update;
 
 public class UpdateAccountCommand : IRequest<UpdatedAccountResponse>
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
     public int UserId { get; set; }
     public string Name { get; set; }
 

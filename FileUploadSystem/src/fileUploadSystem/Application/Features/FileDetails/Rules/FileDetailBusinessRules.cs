@@ -30,7 +30,7 @@ public class FileDetailBusinessRules : BaseBusinessRules
             await throwBusinessException(FileDetailsBusinessMessages.FileDetailNotExists);
     }
 
-    public async Task FileDetailIdShouldExistWhenSelected(Guid id, CancellationToken cancellationToken)
+    public async Task FileDetailIdShouldExistWhenSelected(int id, CancellationToken cancellationToken)
     {
         FileDetail? fileDetail = await _fileDetailRepository.GetAsync(
             predicate: fd => fd.Id == id,

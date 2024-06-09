@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Domain.Entities;
-public class Account : Entity<Guid>
+public class Account : Entity<int>
 {
     public int UserId { get; set; }
     public string Name { get; set; }

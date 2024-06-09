@@ -30,7 +30,7 @@ public class FileDetailsController : BaseController
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete([FromRoute] Guid id)
+    public async Task<IActionResult> Delete([FromRoute] int id)
     {
         DeletedFileDetailResponse response = await Mediator.Send(new DeleteFileDetailCommand { Id = id });
 
@@ -38,7 +38,7 @@ public class FileDetailsController : BaseController
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById([FromRoute] Guid id)
+    public async Task<IActionResult> GetById([FromRoute] int id)
     {
         GetByIdFileDetailResponse response = await Mediator.Send(new GetByIdFileDetailQuery { Id = id });
         return Ok(response);

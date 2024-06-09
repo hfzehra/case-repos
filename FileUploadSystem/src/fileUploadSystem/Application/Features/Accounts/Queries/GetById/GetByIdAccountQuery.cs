@@ -8,7 +8,7 @@ namespace Application.Features.Accounts.Queries.GetById;
 
 public class GetByIdAccountQuery : IRequest<GetByIdAccountResponse>
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
 
     public class GetByIdAccountQueryHandler : IRequestHandler<GetByIdAccountQuery, GetByIdAccountResponse>
     {

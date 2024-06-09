@@ -30,7 +30,7 @@ public class AccountBusinessRules : BaseBusinessRules
             await throwBusinessException(AccountsBusinessMessages.AccountNotExists);
     }
 
-    public async Task AccountIdShouldExistWhenSelected(Guid id, CancellationToken cancellationToken)
+    public async Task AccountIdShouldExistWhenSelected(int id, CancellationToken cancellationToken)
     {
         Account? account = await _accountRepository.GetAsync(
             predicate: a => a.Id == id,

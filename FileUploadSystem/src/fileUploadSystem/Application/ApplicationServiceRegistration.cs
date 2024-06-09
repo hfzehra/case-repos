@@ -19,8 +19,9 @@ using NArchitecture.Core.Localization.Resource.Yaml.DependencyInjection;
 using NArchitecture.Core.Mailing;
 using NArchitecture.Core.Mailing.MailKit;
 using NArchitecture.Core.Security.DependencyInjection;
-using Application.Services.FileDetails;
+using Application.Services.FileDetailShares;
 using Application.Services.Accounts;
+using Application.Services.FileDetails;
 
 namespace Application;
 
@@ -61,7 +62,7 @@ public static class ApplicationServiceRegistration
 
         services.AddSecurityServices<Guid, int>();
 
-        services.AddScoped<IFileDetailService, FileDetailManager>();
+        services.AddScoped<IFileDetailShareService, FileDetailShareManager>();
         services.AddScoped<IAccountService, AccountManager>();
         services.AddScoped<IFileDetailService, FileDetailManager>();
         return services;
