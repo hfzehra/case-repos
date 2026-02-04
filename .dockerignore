@@ -1,0 +1,60 @@
+﻿# .NET Build Output
+**/bin/
+**/obj/
+**/out/
+**/TestResults/
+
+# Visual Studio
+**/.vs/
+**/.vscode/
+**/*.user
+**/*.suo
+**/*.cache
+**/*.docstates
+
+# NuGet
+**/packages/
+**/.nuget/
+
+# Docker
+**/.dockerignore
+**/Dockerfile
+**/docker-compose*
+**/.git/
+**/.gitignore
+**/.gitattributes
+
+# OS Files
+**/Thumbs.db
+**/.DS_Store
+
+
+
+# Logs
+**/logs/
+**/*.log
+
+# Temporary files
+**/tmp/
+**/temp/
+
+# Runtime files
+**/*.pid
+**/*.seed
+**/*.pid.lock
+
+# Coverage directory used by tools like istanbul
+**/coverage/
+
+# Node modules (if any)
+**/node_modules/
+
+# Secrets and sensitive files
+**/*.pfx
+**/*.p12
+**/*.key
+**/*.pem
+**/*.crt
+
+README.md
+LICENSE
