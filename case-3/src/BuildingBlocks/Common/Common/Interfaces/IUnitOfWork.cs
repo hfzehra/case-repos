@@ -1,0 +1,13 @@
+﻿namespace Common.Interfaces;
+
+/// <summary>
+/// Unit of Work pattern interface for managing database transactions.
+/// Ensures atomicity of operations across multiple repositories.
+/// </summary>
+public interface IUnitOfWork : IDisposable
+{
+    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task BeginTransactionAsync(CancellationToken cancellationToken = default);
+    Task CommitTransactionAsync(CancellationToken cancellationToken = default);
+    Task RollbackTransactionAsync(CancellationToken cancellationToken = default);
+}
