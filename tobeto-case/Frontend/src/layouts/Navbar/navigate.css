@@ -1,0 +1,44 @@
+
+.custom-navbar{
+  position: fixed;
+  width: 100%;
+  pointer-events: auto;
+  z-index: 1000;
+}
+
+.nav-buttons {
+  text-align: center;
+}
+
+.navbar {
+  padding: 0px 30px !important;
+}
+
+.navbar-tab {
+  display: block;
+  font-size: var(--bs-nav-link-font-size);
+  text-decoration: none;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  padding-left: 0.5rem;
+  padding-right: 1rem;
+  font-weight: 500;
+  color: #000000 !important;
+}
+
+.navbar-tab:hover {
+  color: #8133ff !important;
+}
+
+.navbar-tab:focus {
+  color: #4133ff !important;
+  font-weight: 700;
+}
+
+.nav-style {
+  font-size: 15.2px;
+  font-weight: bold;
+}
+
+.ml-auto {
+  margin-left: auto;
+}
